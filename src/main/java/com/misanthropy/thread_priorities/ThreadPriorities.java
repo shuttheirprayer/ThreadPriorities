@@ -1,38 +1,35 @@
 package com.misanthropy.thread_priorities;
 
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 @Mod("thread_priorities")
 public final class ThreadPriorities {
-    public ThreadPriorities() {
+    public ThreadPriorities(IEventBus modBus, ModContainer container) {
         if (!FMLEnvironment.dist.isClient()) {
             return;
         }
-        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, Config.SPEC);
-        FMLJavaModLoadingContext.get().getModEventBus().addListener((ModConfigEvent event) -> {
+        container.registerConfig(ModConfig.Type.CLIENT, Config.SPEC);
+        modBus.addListener((ModConfigEvent event) -> {
             if (event.getConfig().getSpec() == Config.SPEC) {
                 Config.apply();
             }
         });
-        MinecraftForge.EVENT_BUS.addListener(ThreadPriorities::tick);
+        NeoForge.EVENT_BUS.addListener(ThreadPriorities::tick);
         Scanner.start();
     }
 
     private static boolean found;
     private static int renderLevel = Win.OFF;
 
-    private static void tick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.START) {
-            return;
-        }
+    private static void tick(ClientTickEvent.Pre event) {
         boolean active = Minecraft.getInstance().isWindowActive();
         Scanner.active = active;
         int render = Scanner.render;

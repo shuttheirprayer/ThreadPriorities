@@ -1,18 +1,18 @@
 package com.misanthropy.thread_priorities;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 final class Config {
-    static final ForgeConfigSpec SPEC;
-    static final ForgeConfigSpec.BooleanValue DRIVER;
-    static final ForgeConfigSpec.BooleanValue BACKGROUND;
-    static final ForgeConfigSpec.BooleanValue RENDER;
-    static final ForgeConfigSpec.BooleanValue FOCUSED;
-    static final ForgeConfigSpec.BooleanValue POOL;
-    static final ForgeConfigSpec.BooleanValue LOG;
+    static final ModConfigSpec SPEC;
+    static final ModConfigSpec.BooleanValue DRIVER;
+    static final ModConfigSpec.BooleanValue BACKGROUND;
+    static final ModConfigSpec.BooleanValue RENDER;
+    static final ModConfigSpec.BooleanValue FOCUSED;
+    static final ModConfigSpec.BooleanValue POOL;
+    static final ModConfigSpec.BooleanValue LOG;
 
     static {
-        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         DRIVER = b.comment("The worker threads of the graphics driver.")
                 .define("driverThreads", true);
         BACKGROUND = b.comment("Java's compiler and background garbage collector threads run behind.")
